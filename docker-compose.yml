@@ -1,0 +1,30 @@
+services:
+  train:
+    build: .
+    command: ["src/train.py"]
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  inference:
+    build: .
+    command: ["src/inference.py"]
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    profiles:
+      - inference
